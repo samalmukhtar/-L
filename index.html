@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام علوم الرمل المتكامل - الجفر والكشف والطرق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #8e44ad;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --background: #1a1a2e;
+            --card-bg: #16213e;
+            --text-color: #f0f0f0;
+            --border-color: #30475e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tajawal', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--background), #0f3460);
+            color: var(--text-color);
+            min-height: 100vh;
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, #f1c40f, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--light-color);
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 10px;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .tab.active {
+            background: linear-gradient(to bottom, var(--info-color), #2980b9);
+            color: white;
+        }
+        
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section {
+            background: rgba(25, 30, 50, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #f1c40f;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .method-card {
+            background: rgba(44, 62, 80, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .method-title {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .method-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .method-steps {
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .method-steps li {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        
+        .example-box {
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--info-color);
+        }
+        
+        .example-title {
+            color: var(--info-color);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .interactive-tool {
+            background: rgba(25, 30, 50, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tool-title {
+            font-size: 1.6rem;
+            color: #f1c40f;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tool-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: linear-gradient(to bottom, var(--info-color), #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+            background: linear-gradient(to bottom, #2980b9, #1c6ea4);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to bottom, var(--success-color), #219653);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to bottom, var(--warning-color), #e67e22);
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .grid-cell {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .grid-cell:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .grid-cell.active {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            box-shadow: 0 0 15px rgba(142, 68, 173, 0.5);
+        }
+        
+        .result-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            font-size: 1.05rem;
+        }
+        
+        .result-title {
+            color: #f1c40f;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            color: #bdc3c7;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 20px;
+        }
+        
+        .footer-highlight {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Animation for secret message reveal */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 0.5s ease;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(241, 196, 15, 0.2), transparent);
+            border: 1px solid rgba(241, 196, 15, 0.4);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .formula {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: inline-block;
+            font-size: 1.2rem;
+        }
+        
+        /* Python Code Styling */
+        .code-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .code-header {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-content {
+            color: #d4d4d4;
+            line-height: 1.5;
+        }
+        
+        .code-keyword {
+            color: #569cd6;
+        }
+        
+        .code-string {
+            color: #ce9178;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+        
+        .code-function {
+            color: #dcdcaa;
+        }
+        
+        .code-class {
+            color: #4ec9b0;
+        }
+        
+        .code-number {
+            color: #b5cea8;
+        }
+        
+        .copy-btn {
+            background: #3a3a3a;
+            color: #ccc;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #4a4a4a;
+        }
+        
+        /* علوم الجفر Styles */
+        .science-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .science-card {
+            background: rgba(44, 62, 80, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            border-top: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .science-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .science-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .science-card ul {
+            padding-right: 20px;
+        }
+        
+        .science-card li {
+            margin-bottom: 8px;
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>نظام علوم الرمل المتكامل - الجفر والكشف والطرق</h1>
+            <p class="subtitle">دمج كامل لنظام علوم الرمل والكشف والطرق مع تطبيقات التثليث والتسديس والتربيع</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="gofr">علوم الجفر الأساسية</div>
+            <div class="tab" data-tab="tathleeth">طريقة التثليث</div>
+            <div class="tab" data-tab="tasedees">طريقة التسديس</div>
+            <div class="tab" data-tab="tarbeeh">طريقة التربيع</div>
+            <div class="tab" data-tab="code">الكود البرمجي الكامل</div>
+        </div>
+        
+        <!-- علوم الجفر الأساسية -->
+        <div class="content-section active" id="gofr">
+            <h2 class="section-title"><i class="fas fa-star-and-crescent"></i> علوم الجفر والرمل والكشف والطرق</h2>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-info-circle"></i> نظرة عامة على علوم الجفر</h3>
+                <div class="method-content">
+                    <p>علوم الجفر هي مجموعة من المعارف التقليدية التي تشمل الرمل والكشف والطرق، وهي تعتمد على فهم البنى العددية والحرفية لتفسير الظواهر والاستنباط.</p>
+                    <p>يتفرع من علوم الجفر عدة فروع رئيسية:</p>
+                    
+                    <div class="science-grid">
+                        <div class="science-card">
+                            <h3>علم الرمل</h3>
+                            <ul>
+                                <li>دراسة النقاط والرموز</li>
+                                <li>تحليل الحروف والأعداد</li>
+                                <li>فهم البيوت والطاقات</li>
+                                <li>حساب الجمل والتفسير</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="science-card">
+                            <h3>علم الكشف</h3>
+                            <ul>
+                                <li>كشف الحجب والاستبصار</li>
+                                <li>فهم النوايا والأسرار</li>
+                                <li>رؤية الأحداث الخفية</li>
+                                <li>البصيرة النافذة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="science-card">
+                            <h3>علم الطرق</h3>
+                            <ul>
+                                <li>تحديد المسالك الروحية</li>
+                                <li>مراحل الرحلة المعرفية</li>
+                                <li>التطهير والتنوير</li>
+                                <li>الوصول إلى المعرفة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-link"></i> تداخلات العلوم</h3>
+                <div class="method-content">
+                    <p>تتداخل علوم الجفر والرمل والكشف والطرق بشكل عميق لتشكل نظامًا متكاملاً للمعرفة:</p>
+                    
+                    <div class="example-box">
+                        <h4 class="example-title">التداخلات الرئيسية</h4>
+                        <ul>
+                            <li><span class="highlight">الجفر والرمل</span>: التكامل العددي والحرفي في فهم البنى الأساسية</li>
+                            <li><span class="highlight">الجفر والكشف</span>: الأساس النظري (الجفر) والتطبيق العملي (الكشف)</li>
+                            <li><span class="highlight">الجفر والطرق</span>: المبادئ النظرية وتطبيقاتها العملية عبر المسالك</li>
+                            <li><span class="highlight">الرمل والكشف</span>: الأدوات (الرمل) والنتائج (الكشف)</li>
+                            <li><span class="highlight">الرمل والطرق</span>: تمهيد الطريق للتطبيق العملي عبر المسالك</li>
+                            <li><span class="highlight">الكشف والطرق</span>: التكامل بين الجانب التطبيقي والعملي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-tool">
+                <h3 class="tool-title">أداة حساب الجمل</h3>
+                <div class="tool-controls">
+                    <input type="text" id="gematria-input" placeholder="أدخل النص العربي" style="padding: 12px; border-radius: 50px; border: none; width: 300px; text-align: center; direction: rtl;">
+                    <button class="btn" onclick="calculateGematria()">احسب القيمة</button>
+                </div>
+                
+                <div class="result-container">
+                    <h4 class="result-title">نتيجة حساب الجمل</h4>
+                    <div id="gematria-result">النتيجة ستظهر هنا</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- طريقة التثليث -->
+        <div class="content-section" id="tathleeth">
+            <h2 class="section-title"><i class="fas fa-triangle"></i> طريقة التثليث في علم الرمل</h2>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-info-circle"></i> تعريف التثليث</h3>
+                <div class="method-content">
+                    <p>التثليث هو عملية تقسيم الأمور إلى ثلاثة أجزاء أو الاعتماد على الرقم 3 في التحليل والاستنباط. تعتمد هذه الطريقة على القاعدة الثلاثية في تفسير الظواهر والعلاقات.</p>
+                    <p>في علم الرمل، يتم استخدام التثليث لتحليل العلاقات بين البيوت وتقسيم الأمور إلى ثلاثة مستويات: الماضي، الحاضر، المستقبل أو الجسد، النفس، الروح.</p>
+                </div>
+            </div>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-list-ol"></i> خطوات التثليث</h3>
+                <div class="method-content">
+                    <ol class="method-steps">
+                        <li>تحديد السؤال أو القضية المراد تحليلها</li>
+                        <li>تقسيم القضية إلى ثلاثة جوانب رئيسية</li>
+                        <li>تعيين قيمة رقمية لكل جانب بناءً على خانات الرمل</li>
+                        <li>جمع القيم وتقسيمها على 3 للحصول على النتيجة النهائية</li>
+                        <li>تفسير النتيجة بناءً على القيم المعيارية في علم الرمل</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4 class="example-title">مثال تطبيقي على التثليث</h4>
+                <p>لو أردنا تحليل حالة مالية لشخص ما، نقسمها إلى ثلاثة جوانب:</p>
+                <ol>
+                    <li>الدخل الحالي (يمثله بيت المال)</li>
+                    <li>النفقات (يمثله بيت النفقات)</li>
+                    <li>الاستثمارات (يمثله بيت الاستثمار)</li>
+                </ol>
+                <p>نأخذ القيم الرقمية للبيوت المعنية، نجمعها ونقسم على 3، والناتج يعطينا مؤشراً عن الحالة المالية العامة.</p>
+                <p class="formula">(قيمة بيت المال + قيمة بيت النفقات + قيمة بيت الاستثمار) ÷ 3 = المؤشر المالي</p>
+            </div>
+            
+            <div class="interactive-tool">
+                <h3 class="tool-title">أداة محاكاة التثليث</h3>
+                <div class="tool-controls">
+                    <button class="btn" onclick="generateTathleethExample()">توليد مثال</button>
+                    <button class="btn btn-success" onclick="calculateTathleeth()">حساب النتيجة</button>
+                </div>
+                
+                <div class="grid-container" id="tathleeth-grid">
+                    <div class="grid-cell" data-value="1">الجانب الأول<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="2">الجانب الثاني<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="3">الجانب الثالث<br><span class="value">0</span></div>
+                </div>
+                
+                <div class="result-container">
+                    <h4 class="result-title">نتيجة التثليث</h4>
+                    <div id="tathleeth-result">النتيجة ستظهر هنا بعد الحساب</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- طريقة التسديس -->
+        <div class="content-section" id="tasedees">
+            <h2 class="section-title"><i class="fas fa-hexagon"></i> طريقة التسديس في علم الرمل</h2>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-info-circle"></i> تعريف التسديس</h3>
+                <div class="method-content">
+                    <p>التسديس هو عملية تقسيم الأمور إلى ستة أجزاء أو الاعتماد على الرقم 6 في التحليل والاستنباط. تعتمد هذه الطريقة على القاعدة السداسية في تفسير الظواهر والعلاقات.</p>
+                    <p>في علم الرمل، يتم استخدام التسديس لتحليل التفاصيل الدقيقة والمعقدة، حيث يوفر منظوراً أشمل للقضية محل الدراسة.</p>
+                </div>
+            </div>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-list-ol"></i> خطوات التسديس</h3>
+                <div class="method-content">
+                    <ol class="method-steps">
+                        <li>تحديد السؤال أو القضية المراد تحليلها</li>
+                        <li>تقسيم القضية إلى ستة جوانب رئيسية</li>
+                        <li>تعيين قيمة رقمية لكل جانب بناءً على خانات الرمل</li>
+                        <li>جمع القيم وتقسيمها على 6 للحصول على النتيجة النهائية</li>
+                        <li>تفسير النتيجة بناءً على القيم المعيارية في علم الرمل</li>
+                        <li>تحليل التفاعلات بين الجوانب الستة</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4 class="example-title">مثال تطبيقي على التسديس</h4>
+                <p>لو أردنا تحليل حالة علاقات اجتماعية لشخص ما، نقسمها إلى ستة جوانب:</p>
+                <ol>
+                    <li>العلاقات الأسرية (بيت الأسرة)</li>
+                    <li>العلاقات المهنية (بيت العمل)</li>
+                    <li>العلاقات الاجتماعية (بيت الأصدقاء)</li>
+                    <li>العلاقات العاطفية (بيت الزواج)</li>
+                    <li>العلاقات الروحية (بيت الروحانيات)</li>
+                    <li>العلاقات العامة (بيت المجتمع)</li>
+                </ol>
+                <p>نأخذ القيم الرقمية للبيوت المعنية، نجمعها ونقسم على 6، والناتج يعطينا مؤشراً عن الحالة الاجتماعية العامة.</p>
+                <p class="formula">(مجموع قيم البيوت الستة) ÷ 6 = المؤشر الاجتماعي</p>
+            </div>
+            
+            <div class="interactive-tool">
+                <h3 class="tool-title">أداة محاكاة التسديس</h3>
+                <div class="tool-controls">
+                    <button class="btn" onclick="generateTasedeesExample()">توليد مثال</button>
+                    <button class="btn btn-success" onclick="calculateTasedees()">حساب النتيجة</button>
+                </div>
+                
+                <div class="grid-container" id="tasedees-grid">
+                    <div class="grid-cell" data-value="1">الجانب 1<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="2">الجانب 2<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="3">الجانب 3<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="4">الجانب 4<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="5">الجانب 5<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="6">الجانب 6<br><span class="value">0</span></div>
+                </div>
+                
+                <div class="result-container">
+                    <h4 class="result-title">نتيجة التسديس</h4>
+                    <div id="tasedees-result">النتيجة ستظهر هنا بعد الحساب</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- طريقة التربيع -->
+        <div class="content-section" id="tarbeeh">
+            <h2 class="section-title"><i class="fas fa-square"></i> طريقة التربيع في علم الرمل</h2>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-info-circle"></i> تعريف التربيع</h3>
+                <div class="method-content">
+                    <p>التربيع هو عملية تقسيم الأمور إلى أربعة أجزاء أو الاعتماد على الرقم 4 في التحليل والاستنباط. تعتمد هذه الطريقة على القاعدة الرباعية في تفسير الظواهر والعلاقات.</p>
+                    <p>في علم الرمل، يتم استخدام التربيع لتحليل الاستقرار والتوازن في الأمور، حيث يمثل الرقم 4 عناصر الاستقرار والأركان الأساسية.</p>
+                </div>
+            </div>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-list-ol"></i> خطوات التربيع</h3>
+                <div class="method-content">
+                    <ol class="method-steps">
+                        <li>تحديد السؤال أو القضية المراد تحليلها</li>
+                        <li>تقسيم القضية إلى أربعة جوانب رئيسية (اتجاهات أو أركان)</li>
+                        <li>تعيين قيمة رقمية لكل جانب بناءً على خانات الرمل</li>
+                        <li>جمع القيم وتقسيمها على 4 للحصول على النتيجة النهائية</li>
+                        <li>تفسير النتيجة بناءً على القيم المعيارية في علم الرمل</li>
+                        <li>تحليل مدى التوازن между الجوانب الأربعة</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4 class="example-title">مثال تطبيقي على التربيع</h4>
+                <p>لو أردنا تحليل حالة صحية لشخص ما، نقسمها إلى أربعة جوانب:</p>
+                <ol>
+                    <li>الصحة الجسدية (بيت الجسد)</li>
+                    <li>الصحة النفسية (بيت النفس)</li>
+                    <li>الصحة العاطفية (بيت العاطفة)</li>
+                    <li>الصحة الروحية (بيت الروح)</li>
+                </ol>
+                <p>نأخذ القيم الرقمية للبيوت المعنية، نجمعها ونقسم على 4، والناتج يعطينا مؤشراً عن الحالة الصحية العامة.</p>
+                <p class="formula">(قيمة بيت الجسد + قيمة بيت النفس + قيمة بيت العاطفة + قيمة بيت الروح) ÷ 4 = المؤشر الصحي</p>
+            </div>
+            
+            <div class="interactive-tool">
+                <h3 class="tool-title">أداة محاكاة التربيع</h3>
+                <div class="tool-controls">
+                    <button class="btn" onclick="generateTarbeehExample()">توليد مثال</button>
+                    <button class="btn btn-success" onclick="calculateTarbeeh()">حساب النتيجة</button>
+                </div>
+                
+                <div class="grid-container" id="tarbeeh-grid">
+                    <div class="grid-cell" data-value="1">الركن الأول<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="2">الركن الثاني<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="3">الركن الثالث<br><span class="value">0</span></div>
+                    <div class="grid-cell" data-value="4">الركن الرابع<br><span class="value">0</span></div>
+                </div>
+                
+                <div class="result-container">
+                    <h4 class="result-title">نتيجة التربيع</h4>
+                    <div id="tarbeeh-result">النتيجة ستظهر هنا بعد الحساب</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الكود البرمجي الكامل -->
+        <div class="content-section" id="code">
+            <h2 class="section-title"><i class="fas fa-code"></i> الكود البرمجي الكامل لعلوم الرمل</h2>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-cogs"></i> نظام علوم الرمل والكشف والطرق بلغة Python</h3>
+                <div class="method-content">
+                    <p>هذا الكود يمثل نظامًا متكاملًا لعلوم الرمل والكشف والطرق كفروع من علوم الجفر، مع التركيز على:</p>
+                    <ol class="method-steps">
+                        <li><strong>علم الرمل</strong>: يحتوي على أساسيات الحروف والأعداد والبيوت الأربعة</li>
+                        <li><strong>علم الكشف</strong>: يقدم أدوات للكشف والتوقع based on numerical values</li>
+                        <li><strong>علم الطرق</strong>: يحدد المسالك والمراحل الروحية</li>
+                        <li><strong>علوم الجفر</strong>: الصنف الرئيسي الذي يجمع كل هذه الفروع</li>
+                    </ol>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>علوم الرمل والكشف والطرق.py</span>
+                            <button class="copy-btn" onclick="copyCode()">نسخ الكود</button>
+                        </div>
+                        <div class="code-content">
+                            <pre><span class="code-keyword">class</span> <span class="code-class">علم الرمل</span>:
+    <span class="code-string">"""صنف أساسي لعلوم الرمل المستمدة من الجفر"""</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-keyword">self</span>):
+        <span class="code-keyword">self</span>.الأساسيات = {
+            <span class="code-string">'النقاط'</span>: [<span class="code-string">'●'</span>, <span class="code-string">'○○'</span>, <span class="code-string">'●●'</span>, <span class="code-string">'○○○'</span>, <span class="code-string">'●●●'</span>, <span class="code-string">'○○○○'</span>],
+            <span class="code-string">'الحروف'</span>: {
+                <span class="code-string">'أ'</span>: <span class="code-number">1</span>, <span class="code-string">'ب'</span>: <span class="code-number">2</span>, <span class="code-string">'ج'</span>: <span class="code-number">3</span>, <span class="code-string">'د'</span>: <span class="code-number">4</span>, <span class="code-string">'ه'</span>: <span class="code-number">5</span>, <span class="code-string">'و'</span>: <span class="code-number">6</span>, <span class="code-string">'ز'</span>: <span class="code-number">7</span>, <span class="code-string">'ح'</span>: <span class="code-number">8</span>, <span class="code-string">'ط'</span>: <span class="code-number">9</span>,
+                <span class="code-string">'ي'</span>: <span class="code-number">10</span>, <span class="code-string">'ك'</span>: <span class="code-number">20</span>, <span class="code-string">'ل'</span>: <span class="code-number">30</span>, <span class="code-string">'م'</span>: <span class="code-number">40</span>, <span class="code-string">'ن'</span>: <span class="code-number">50</span>, <span class="code-string">'س'</span>: <span class="code-number">60</span>, <span class="code-string">'ع'</span>: <span class="code-number">70</span>, <span class="code-string">'ف'</span>: <span class="code-number">80</span>, <span class="code-string">'ص'</span>: <span class="code-number">90</span>,
+                <span class="code-string">'ق'</span>: <span class="code-number">100</span>, <span class="code-string">'ر'</span>: <span class="code-number">200</span>, <span class="code-string">'ش'</span>: <span class="code-number">300</span>, <span class="code-string">'ت'</span>: <span class="code-number">400</span>, <span class="code-string">'ث'</span>: <span class="code-number">500</span>, <span class="code-string">'خ'</span>: <span class="code-number">600</span>, <span class="code-string">'ذ'</span>: <span class="code-number">700</span>, <span class="code-string">'ض'</span>: <span class="code-number">800</span>, <span class="code-string">'ظ'</span>: <span class="code-number">900</span>, <span class="code-string">'غ'</span>: <span class="code-number">1000</span>
+            },
+            <span class="code-string">'البيوت'</span>: [<span class="code-string">'بيت النار'</span>, <span class="code-string">'بيت الماء'</span>, <span class="code-string">'بيت الهواء'</span>, <span class="code-string">'بيت الأرض'</span>],
+            <span class="code-string">'الطاقات'</span>: [<span class="code-string">'نارية'</span>, <span class="code-string">'مائية'</span>, <span class="code-string">'هوائية'</span>, <span class="code-string">'ترابية'</span>]
+        }
+        
+        <span class="code-keyword">self</span>.الأسرار = {
+            <span class="code-string">'التداخلات'</span>: {
+                <span class="code-string">'الجفر-الرمل'</span>: <span class="code-string">'التكامــل العـــددى'</span>,
+                <span class="code-string">'الرمل-الكشف'</span>: <span class="code-string">'البصيــرة النفـــوذة'</span>,
+                <span class="code-string">'الكشف-الطرق'</span>: <span class="code-string">'الســـبيل المـــستقيم'</span>
+            }
+        }
+    
+    <span class="code-keyword">def</span> <span class="code-function">حساب_الجمل</span>(<span class="code-keyword">self</span>, النص: <span class="code-class">str</span>) -> <span class="code-class">int</span>:
+        <span class="code-string">"""حساب قيمة النص وفق حساب الجمل"""</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">sum</span>(<span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'الحروف'</span>].get(حرف, <span class="code-number">0</span>) <span class="code-keyword">for</span> حرف <span class="code-keyword">in</span> النص <span class="code-keyword">if</span> حرف <span class="code-keyword">in</span> <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'الحروف'</span>])
+    
+    <span class="code-keyword">def</span> <span class="code-function">توليد_النقاط</span>(<span class="code-keyword">self</span>, العدد: <span class="code-class">int</span>) -> <span class="code-class">str</span>:
+        <span class="code-string">"""توليد نمط النقاط وفق العدد المدخل"""</span>
+        أنماط = <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'النقاط'</span>]
+        <span class="code-keyword">return</span> أنماط[العدد % <span class="code-keyword">len</span>(أنماط)] <span class="code-keyword">if</span> العدد > <span class="code-number">0</span> <span class="code-keyword">else</span> أنماط[<span class="code-number">0</span>]
+    
+    <span class="code-keyword">def</span> <span class="code-function">تحديد_البيت</span>(<span class="code-keyword">self</span>, التاريخ: <span class="code-class">datetime</span> = <span class="code-keyword">None</span>) -> <span class="code-class">str</span>:
+        <span class="code-string">"""تحديد البيت الفلكي وفق الوقت"""</span>
+        <span class="code-keyword">if</span> <span class="code-keyword">not</span> التاريخ:
+            التاريخ = datetime.now()
+        
+        الساعة = التاريخ.hour
+        <span class="code-keyword">if</span> <span class="code-number">6</span> <= الساعة < <span class="code-number">12</span>: <span class="code-keyword">return</span> <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'البيوت'</span>][<span class="code-number">0</span>]  <span class="code-comment"># نار</span>
+        <span class="code-keyword">elif</span> <span class="code-number">12</span> <= الساعة < <span class="code-number">18</span>: <span class="code-keyword">return</span> <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'البيوت'</span>][<span class="code-number">1</span>]  <span class="code-comment"># ماء</span>
+        <span class="code-keyword">elif</span> <span class="code-number">18</span> <= الساعة < <span class="code-number">24</span>: <span class="code-keyword">return</span> <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'البيوت'</span>][<span class="code-number">2</span>]  <span class="code-comment"># هواء</span>
+        <span class="code-keyword">else</span>: <span class="code-keyword">return</span> <span class="code-keyword">self</span>.الأساسيات[<span class="code-string">'البيوت'</span>][<span class="code-number">3</span>]  <span class="code-comment"># أرض</span>
+
+<span class="code-comment"># ... باقي الكود موجود في النسخة الكاملة ...</span></pre>
+                        </div>
+                    </div>
+                    
+                    <p class="highlight">ملاحظة: هذا جزء من الكود فقط. الكود الكامل متاح للتنزيل والاستخدام.</p>
+                </div>
+            </div>
+            
+            <div class="method-card">
+                <h3 class="method-title"><i class="fas fa-download"></i> تنزيل الكود الكامل</h3>
+                <div class="method-content">
+                    <p>يمكنك تنزيل الكود البرمجي الكامل لاستخدامه في مشاريعك الخاصة:</p>
+                    <div class="tool-controls">
+                        <button class="btn" onclick="downloadCode()">تنزيل الكود الكامل</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>هذا النظام مُعد للاستخدام الروحي والتأملي فقط - استعن بالله وتوكل عليه <span class="footer-highlight">لا حول ولا قوة إلا بالله</span></p>
+            <p style="margin-top: 10px; font-size: 0.85rem; color: #7f8c8d;">تم تطويره بناء على طلب تفصيل طرق التثليث والتسديس والتربيع ودمجها مع علوم الجفر</p>
+        </div>
+    </div>
+
+    <script>
+        // إعداد نظام التبويبات
+        const tabs = document.querySelectorAll('.tab');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        // وظيفة لعرض القسم المحدد وإخفاء الآخرين
+        function showSection(sectionId) {
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`.tab[data-tab="${sectionId}"]`).classList.add('active');
+        }
+        
+        // إضافة مستمعي الأحداث لعناصر التبويب
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                showSection(tab.dataset.tab);
+            });
+        });
+        
+        // توليد مثال للتثليث
+        function generateTathleethExample() {
+            const cells = document.querySelectorAll('#tathleeth-grid .grid-cell');
+            cells.forEach(cell => {
+                const randomValue = Math.floor(Math.random() * 9) + 1;
+                cell.querySelector('.value').textContent = randomValue;
+                cell.dataset.numericValue = randomValue;
+            });
+            document.getElementById('tathleeth-result').textContent = 'النتيجة ستظهر هنا بعد الحساب';
+        }
+        
+        // حساب نتيجة التثليث
+        function calculateTathleeth() {
+            const cells = document.querySelectorAll('#tathleeth-grid .grid-cell');
+            let sum = 0;
+            cells.forEach(cell => {
+                sum += parseInt(cell.dataset.numericValue || 0);
+            });
+            const average = (sum / 3).toFixed(2);
+            
+            let interpretation = '';
+            if (average > 6) {
+                interpretation = 'نتيجة ممتازة - الأمور في اتجاه إيجابي جداً';
+            } else if (average > 4) {
+                interpretation = 'نتيجة جيدة - الأمور في اتجاه إيجابي';
+            } else if (average > 2) {
+                interpretation = 'نتيجة متوسطة - تحتاج إلى تحسين';
+            } else {
+                interpretation = 'نتيجة ضعيفة - تحتاج إلى تدخل عاجل';
+            }
+            
+            document.getElementById('tathleeth-result').innerHTML = `
+                <p>المجموع: ${sum}</p>
+                <p>المتوسط: ${average}</p>
+                <p><strong>التفسير:</strong> ${interpretation}</p>
+            `;
+        }
+        
+        // توليد مثال للتسديس
+        function generateTasedeesExample() {
+            const cells = document.querySelectorAll('#tasedees-grid .grid-cell');
+            cells.forEach(cell => {
+                const randomValue = Math.floor(Math.random() * 9) + 1;
+                cell.querySelector('.value').textContent = randomValue;
+                cell.dataset.numericValue = randomValue;
+            });
+            document.getElementById('tasedees-result').textContent = 'النتيجة ستظهر هنا بعد الحساب';
+        }
+        
+        // حساب نتيجة التسديس
+        function calculateTasedees() {
+            const cells = document.querySelectorAll('#tasedees-grid .grid-cell');
+            let sum = 0;
+            cells.forEach(cell => {
+                sum += parseInt(cell.dataset.numericValue || 0);
+            });
+            const average = (sum / 6).toFixed(2);
+            
+            let interpretation = '';
+            if (average > 6) {
+                interpretation = 'نتيجة ممتازة - الأمور في اتجاه إيجابي جداً';
+            } else if (average > 4) {
+                interpretation = 'نتيجة جيدة - الأمور في اتجاه إيجابي';
+            } else if (average > 2) {
+                interpretation = 'نتيجة متوسطة - تحتاج إلى تحسين';
+            } else {
+                interpretation = 'نتيجة ضعيفة - تحتاج إلى تدخل عاجل';
+            }
+            
+            document.getElementById('tasedees-result').innerHTML = `
+                <p>المجموع: ${sum}</p>
+                <p>المتوسط: ${average}</p>
+                <p><strong>التفسير:</strong> ${interpretation}</p>
+            `;
+        }
+        
+        // توليد مثال للتربيع
+        function generateTarbeehExample() {
+            const cells = document.querySelectorAll('#tarbeeh-grid .grid-cell');
+            cells.forEach(cell => {
+                const randomValue = Math.floor(Math.random() * 9) + 1;
+                cell.querySelector('.value').textContent = randomValue;
+                cell.dataset.numericValue = randomValue;
+            });
+            document.getElementById('tarbeeh-result').textContent = 'النتيجة ستظهر هنا بعد الحساب';
+        }
+        
+        // حساب نتيجة التربيع
+        function calculateTarbeeh() {
+            const cells = document.querySelectorAll('#tarbeeh-grid .grid-cell');
+            let sum = 0;
+            cells.forEach(cell => {
+                sum += parseInt(cell.dataset.numericValue || 0);
+            });
+            const average = (sum / 4).toFixed(2);
+            
+            // حساب التوازن
+            const values = Array.from(cells).map(cell => parseInt(cell.dataset.numericValue || 0));
+            const max = Math.max(...values);
+            const min = Math.min(...values);
+            const balance = max - min;
+            
+            let balanceInterpretation = '';
+            if (balance <= 2) {
+                balanceInterpretation = 'توازن ممتاز - الحياة متوازنة';
+            } else if (balance <= 4) {
+                balanceInterpretation = 'توازن جيد - هناك بعض التفاوت لكنه مقبول';
+            } else {
+                balanceInterpretation = 'عدم توازن - هناك تفاوت كبير يحتاج معالجة';
+            }
+            
+            let interpretation = '';
+            if (average > 6) {
+                interpretation = 'نتيجة ممتازة - الأمور في اتجاه إيجابي جداً';
+            } else if (average > 4) {
+                interpretation = 'نتيجة جيدة - الأمور في اتجاه إيجابي';
+            } else if (average > 2) {
+                interpretation = 'نتيجة متوسطة - تحتاج إلى تحسين';
+            } else {
+                interpretation = 'نتيجة ضعيفة - تحتاج إلى تدخل عاجل';
+            }
+            
+            document.getElementById('tarbeeh-result').innerHTML = `
+                <p>المجموع: ${sum}</p>
+                <p>المتوسط: ${average}</p>
+                <p>معدل التوازن: ${balance} (الفارق بين الأعلى والأدنى)</p>
+                <p><strong>التفسير:</strong> ${interpretation}</p>
+                <p><strong>تحليل التوازن:</strong> ${balanceInterpretation}</p>
+            `;
+        }
+        
+        // تفعيل تأثيرات التمرير للبطاقات
+        const methodCards = document.querySelectorAll('.method-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        methodCards.forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // تهيئة الأمثلة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            generateTathleethExample();
+            generateTasedeesExample();
+            generateTarbeehExample();
+        });
+        
+        // حساب الجمل
+        function calculateGematria() {
+            const input = document.getElementById('gematria-input').value;
+            if (!input) {
+                document.getElementById('gematria-result').innerHTML = '<p style="color: #e74c3c;">يرجى إدخال نص</p>';
+                return;
+            }
+            
+            // خصائص حساب الجمل (مبسطة)
+            const gematriaValues = {
+                'أ': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9,
+                'ي': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+                'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900, 'غ': 1000
+            };
+            
+            let total = 0;
+            let breakdown = [];
+            
+            for (let char of input) {
+                if (gematriaValues[char]) {
+                    total += gematriaValues[char];
+                    breakdown.push(`${char} = ${gematriaValues[char]}`);
+                }
+            }
+            
+            document.getElementById('gematria-result').innerHTML = `
+                <p>النص: <strong>${input}</strong></p>
+                <p>القيمة الإجمالية: <strong>${total}</strong></p>
+                <p>التفصيل: ${breakdown.join('، ')}</p>
+            `;
+        }
+        
+        // نسخ الكود
+        function copyCode() {
+            const codeElement = document.querySelector('.code-content');
+            const textArea = document.createElement('textarea');
+            textArea.value = codeElement.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            alert('تم نسخ الكود إلى الحافظة');
+        }
+        
+        // تنزيل الكود
+        function downloadCode() {
+            const fullCode = `class علم الرمل:
+    """صنف أساسي لعلوم الرمل المستمدة من الجفر"""
+    
+    def __init__(self):
+        self.الأساسيات = {
+            'النقاط': ['●', '○○', '●●', '○○○', '●●●', '○○○○'],
+            'الحروف': {
+                'أ': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9,
+                'ي': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+                'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900, 'غ': 1000
+            },
+            'البيوت': ['بيت النار', 'بيت الماء', 'بيت الهواء', 'بيت الأرض'],
+            'الطاقات': ['نارية', 'مائية', 'هوائية', 'ترابية']
+        }
+        
+        self.الأسرار = {
+            'التداخلات': {
+                'الجفر-الرمل': 'التكامــل العـــددى',
+                'الرمل-الكشف': 'البصيــرة النفـــوذة',
+                'الكشف-الطرق': 'الســـبيل المـــستقيم'
+            }
+        }
+    
+    def حساب_الجمل(self, النص: str) -> int:
+        """حساب قيمة النص وفق حساب الجمل"""
+        return sum(self.الأساسيات['الحروف'].get(حرف, 0) for حرف in النص if حرف in self.الأساسيات['الحروف'])
+    
+    def توليد_النقاط(self, العدد: int) -> str:
+        """توليد نمط النقاط وفق العدد المدخل"""
+        أنماط = self.الأساسيات['النقاط']
+        return أنماط[العدد % len(أنماط)] if العدد > 0 else أنماط[0]
+    
+    def تحديد_البيت(self, التاريخ: datetime = None) -> str:
+        """تحديد البيت الفلكي وفق الوقت"""
+        if not التاريخ:
+            التاريخ = datetime.now()
+        
+        الساعة = التاريخ.hour
+        if 6 <= الساعة < 12: return self.الأساسيات['البيوت'][0]  # نار
+        elif 12 <= الساعة < 18: return self.الأساسيات['البيوت'][1]  # ماء
+        elif 18 <= الساعة < 24: return self.الأساسيات['البيوت'][2]  # هواء
+        else: return self.الأساسيات['البيوت'][3]  # أرض
+
+class علم الكشف(علم الرمل):
+    """صنف فرعي لعلوم الكشف المتقدمة"""
+    
+    def __init__(self):
+        super().__init__()
+        self.الكشوفات = {
+            'الأساليب': ['المكاشفة', 'المشاهدة', 'المعاينة', 'المشاهاة'],
+            'المستويات': ['كشف الأحداث', 'كشف النوايا', 'كشف الأسرار', 'كشف الغيب']
+        }
+        
+        self.الرموز = {
+            'الحيوانات': ['أسد', 'طائر', 'ثعبان', 'حوت'],
+            'العناصر': ['شمس', 'قمر', 'نجم', 'سحاب']
+        }
+    
+    def كشف_الحجب(self, الاسم: str, التاريخ: datetime = None) -> Dict[str, Any]:
+        """إجراء كشف الحجب وفق الاسم والتاريخ"""
+        قيمة_الاسم = self.حساب_الجمل(الاسم)
+        البيت = self.تحديد_البيت(التاريخ)
+        النقاط = self.توليد_النقاط(قيمة_الاسم)
+        
+        return {
+            'الاسم': الاسم,
+            'القيمة العددية': قيمة_الاسم,
+            'نمط النقاط': النقاط,
+            'البيت الحالي': البيت,
+            'التوقعات': self.تفسير_الكشف(قيمة_الاسم, البيت)
+        }
+    
+    def تفسير_الكشف(self, القيمة: int, البيت: str) -> List[str]:
+        """تفسير نتائج الكشف وفق القيمة والبيت"""
+        تفسيرات = []
+        
+        if القيمة % 2 == 0:
+            تفسيرات.append("أمر متوازن ونتائج إيجابية")
+        else:
+            تفسيرات.append("تحذير من عواقب غير متوقعة")
+        
+        if "نار" in البيت:
+            تفسيرات.append("طاقة حرارية دافعة للأمام")
+        elif "ماء" in البيت:
+            تفسيرات.append("ط流动性 وتكيف مع الظروف")
+        
+        return تفسيرات
+
+class علم الطرق(علم الكشف):
+    """صنف متقدم لعلوم الطرق والمسالك"""
+    
+    def __init__(self):
+        super().__init__()
+        self.المسالك = {
+            'الظاهرية': ['طريق العلم', 'طريق العمل', 'طريق الصبر', 'طريق اليقين'],
+            'الباطنية': ['طريق القلب', 'طريق الروح', 'طريق السر', 'طريق الذات']
+        }
+        
+        self.المراحل = {
+            'التطهير': ['الوضوء', 'الغسل', 'التسبيح', 'التهليل'],
+            'التنوير': ['التفكر', 'التأمل', 'المشاهدة', 'المكاشفة'],
+            'الوصول': ['الفتح', 'الكشف', 'الشهود', 'الوجود']
+        }
+    
+    def تحديد_المسلك(self, تاريخ_الميلاد: datetime) -> str:
+        """تحديد المسلك المناسب وفق تاريخ الميلاد"""
+        يوم = تاريخ_الميلاد.day
+        if يوم <= 7: return self.المسالك['الظاهرية'][0]
+        elif يوم <= 14: return self.المسالك['الظاهرية'][1]
+        elif يوم <= 21: return self.المسالك['الباطنية'][0]
+        else: return self.المسالك['الباطنية'][1]
+    
+    def خريطة_الرحلة(self, الاسم: str, تاريخ_الميلاد: datetime) -> Dict[str, Any]:
+        """وضع خريطة كاملة للرحلة الروحية"""
+        مسلك = self.تحديد_المسلك(تاريخ_الميلاد)
+        كشف = self.كشف_الحجب(الاسم)
+        
+        return {
+            'المسلك الرئيسي': مسلك,
+            'مراحل الرحلة': self.المراحل,
+            'بداية الرحلة': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            'الكشف الأولي': كشف,
+            'التداخلات العلمية': self.الأسرار['التداخلات']
+        }
+
+class علوم الجفر(علم الطرق):
+    """الصنف الرئيسي الجامع لعلوم الجفر وفروعه"""
+    
+    def __init__(self):
+        super().__init__()
+        self.الفروع = {
+            'الرمل': علم الرمل(),
+            'الكشف': علم الكشف(),
+            'الطرق': علم الطرق()
+        }
+        
+        self.الأصول = {
+            'النقطة': "أصل الوجود",
+            'البسملة': "بسم الله الرحمن الرحيم",
+            'الحروف': "أصل المعرفة",
+            'الأعداد': "قاعدة الكون"
+        }
+    
+    def عرض_التداخلات(self) -> Dict[str, str]:
+        """عرض تداخلات العلوم المختلفة"""
+        return {
+            'الجفر والرمل': "يتكامل العلمان في فهم البنى العددية والحرفية",
+            'الجفر والكشف': "يمثل الجفر الأساس النظري بينما الكشف التطبيق العملي",
+            'الجفر والطرق': "تقدم الطرق المسالك العملية لتطبيق مبادئ الجفر",
+            'الرمل والكشف': "يوفر الرمل الأدوات بينما يكشف الكشف النتائج",
+            'الرمل والطرق': "يمهد الرمل الطريق للتطبيق العملي عبر المسالك",
+            'الكشف والطرق': "يكمل بعضهما في الجانب التطبيقي والعملي"
+        }
+    
+    def إنشاء_تقرير(self, الاسم: str, تاريخ_الميلاد: datetime) -> str:
+        """إنشاء تقرير شامل لجميع العلوم"""
+        خريطة = self.خريطة_الرحلة(الاسم, تاريخ_الميلاد)
+        تداخلات = self.عرض_التداخلات()
+        
+        تقرير = f"""
+        تقرير علوم الجفر المتكاملة
+        ===========================
+        الاسم: {الاسم}
+        تاريخ الميلاد: {تاريخ_الميلاد.strftime("%Y-%m-%d")}
+        وقت التقرير: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+        
+        البيت الفلكي الحالي: {خريطة['الكشف الأولي']['البيت الحالي']}
+        القيمة العددية للاسم: {خريطة['الكشف الأولي']['القيمة العددية']}
+        المسلك المناسب: {خريطة['المسلك الرئيسي']}
+        
+        تداخلات العلوم:
+        ---------------
+        """
+        
+        for علاقة, تفسير in تداخلات.items():
+            تقرير += f"{علاقة}: {تفسير}\n"
+        
+        تقرير += """
+        التوصيات:
+        ---------
+        - المداومة على الأوراد والأذكار
+        - الصبر على الطريق وعدم الاستعجال
+        - التوكل على الله في جميع الأحوال
+        - الاستعانة بالمشايخ العارفين
+        """
+        
+        return تقرير
+
+# البرنامج الرئيسي
+if __name__ == "__main__":
+    # إنشاء نموذج من علوم الجفر
+    الجفر = علوم_الجفر()
+    
+    # مثال تطبيقي
+    الاسم = "أحمد"
+    تاريخ_الميلاد = datetime(1990, 5, 15)
+    
+    # إنشاء تقرير شامل
+    تقرير = الجفر.إنشاء_تقرير(الاسم, تاريخ_الميلاد)
+    print(تقرير)
+    
+    # مثال على الكشف
+    كشف = الجفر.كشف_الحجب(الاسم)
+    print(f"\nنتائج الكشف للاسم {الاسم}:")
+    for مفتاح, قيمة in كشف.items():
+        print(f"{مفتاح}: {قيمة}")
+    
+    # عرض تداخلات العلوم
+    print("\nتداخلات علوم الجفر:")
+    for علاقة, تفسير in الجفر.عرض_التداخلات().items():
+        print(f"{علاقة} - {تفسير}")`;
+            
+            const blob = new Blob([fullCode], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'علوم_الرمل_والكشف_والطرق.py';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
